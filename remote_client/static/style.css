@@ -1,0 +1,190 @@
+/* 
+Stylesheet defining layout, design, and interactive behaviors 
+for a maze control interface with CSS Flexbox and SVG elements.
+*/
+
+
+body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+}
+
+.container {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    align-items: center; /* Align items vertically along the row */
+}
+
+.maze-container {
+    flex: 2;
+}
+
+.control-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 400px;
+}
+
+.control-element {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.disabled {
+    filter: grayscale(100%) opacity(50%);
+    pointer-events: none;
+}
+
+h2 {
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 10px;
+    gap: 10px; /* Added gap between buttons */
+}
+
+.button {
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    transition: background-color 0.3s ease;
+    flex: 1;
+    white-space: nowrap;
+}
+
+.connectButton {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.blueButton {
+    background-color: #007BFF;
+    color: white;
+}
+
+.greenButton {
+    background-color: #28a745;
+    color: white;
+}
+
+.yellowButton {
+    background-color: #ffc107;
+    color: white;
+}
+
+.autoButton {
+    background-color: #865ad1;
+    color: white;
+}
+
+.shuffleButton {
+    background-color: #db45be;
+    color: white;
+}
+
+.applyButton {
+    background-color: #dc3545;
+    color: white;
+}
+
+.sendGraphButton {
+    background-color: #ff9966;
+    color: white;
+}
+
+.sendStartButton {
+    background-color: #33cccc;
+    color: white;
+}
+
+.button:hover {
+    opacity: 0.8;
+}
+
+.wall {
+    stroke: black;
+    stroke-width: 2;
+    stroke-linecap: round;
+}
+
+@keyframes fade-in-out {
+    0% { fill: red; }
+    50% { fill: red; }
+    100% { fill: transparent; }
+}
+
+#position-tracker {
+    transition: transform 2.1s linear;
+    animation: fade-in-out 2s ease-in infinite;
+    visibility: hidden;
+}
+
+#direction {
+    transform-origin: 8% 8%;
+    transform: translate(10%, 10%);
+    fill: blue;
+    transition: 0.2s;
+}
+#direction:hover {
+    fill: yellow;
+    cursor: pointer;
+}
+
+.square {
+    --square-hover-color: yellow;
+    fill: transparent;
+    fill-opacity: 0.3;
+    transition: 0.2s;
+}
+.square:hover {
+    fill: var(--square-hover-color);
+}
+
+.square-selected-start {
+    fill: blue;
+}
+
+.square-selected-goal {
+    fill: green;
+}
+
+.square-selected-goal:hover, .square-selected-start:hover {
+    cursor: pointer;
+}
+
+.rotating-wall {
+    transition: transform 0.4s;
+}
+
+.blueLines {
+    transform-origin: 26% 26%;
+}
+
+.greenLines {
+    transform-origin: 74% 58%;
+}
+
+.yellowLines {
+    transform-origin: 26% 90%;
+}

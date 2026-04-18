@@ -1,0 +1,103 @@
+<!-- 
+This HTML file defines a Maze Control interface with SVG elements for visual representation of a maze, Bluetooth connectivity options for a maze and robot, and control buttons for maze and robot operations.
+-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>Maze Control</title>
+</head>
+<body>
+    <div class="container">
+        <div class="maze-container">
+            <svg width="90vmin" height="90vmin" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <text id="start-text" x="13.5%" y="19%" font-weight="bold" font-size="4px" fill="black">Start</text>
+                <text id="goal-text" x="13.5%" y="83%" font-weight="bold" font-size="4px" fill="black">Goal</text>
+                <line id="line" class="wall rotating-wall blueLines" style="stroke:#007BFF" x1="10%" y1="26%" x2="42%" y2="26%"/>
+                <line id="line" class="wall rotating-wall greenLines" style="stroke:#28a745" x1="58%" y1="58%" x2="74%" y2="58%"/>
+                <line id="line" class="wall rotating-wall yellowLines" style="stroke:#ffc107" x1="26%" y1="74%" x2="26%" y2="90%"/>
+                <line id="line" class="wall rotating-wall yellowLines" style="stroke:#ffc107" x1="26%" y1="90%" x2="42%" y2="90%"/>
+                <line class="wall" x1="10%" y1="10%" x2="90%" y2="10%"/>
+                <line class="wall" x1="90%" y1="10%" x2="90%" y2="90%"/>
+                <line class="wall" x1="42%" y1="90%" x2="90%" y2="90%"/>
+                <line class="wall" x1="10%" y1="10%" x2="10%" y2="90%"/>
+                <line class="wall" x1="58%" y1="10%" x2="58%" y2="42%"/>
+                <line class="wall" x1="42%" y1="26%" x2="42%" y2="42%"/>
+                <line class="wall" x1="42%" y1="42%" x2="26%" y2="42%"/>
+                <line class="wall" x1="74%" y1="26%" x2="74%" y2="42%"/>
+                <line class="wall" x1="74%" y1="42%" x2="90%" y2="42%"/>
+                <line class="wall" x1="10%" y1="58%" x2="58%" y2="58%"/>
+                <line class="wall" x1="74%" y1="74%" x2="74%" y2="90%"/>
+                <line class="wall" x1="26%" y1="74%" x2="58%" y2="74%"/>
+                <rect class="square square-selected-start" id="s0" x="10%" y="10%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s1" x="26%" y="10%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s2" x="42%" y="10%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s3" x="58%" y="10%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s4" x="74%" y="10%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s5" x="10%" y="26%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s6" x="26%" y="26%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s7" x="42%" y="26%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s8" x="58%" y="26%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s9" x="74%" y="26%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s10" x="10%" y="42%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s11" x="26%" y="42%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s12" x="42%" y="42%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s13" x="58%" y="42%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s14" x="74%" y="42%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s15" x="10%" y="58%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s16" x="26%" y="58%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s17" x="42%" y="58%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s18" x="58%" y="58%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s19" x="74%" y="58%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square square-selected-goal" id="s20" x="10%" y="74%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s21" x="26%" y="74%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s22" x="42%" y="74%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s23" x="58%" y="74%" width="16%" height="16%" rx="1" ry="1"/>
+                <rect class="square" id="s24" x="74%" y="74%" width="16%" height="16%" rx="1" ry="1"/>
+                <g id="direction" preserveAspectRatio="none">
+                    <polygon points="14,7 20,7 20,5 24,8 20,11 20,9 14,9"/>
+                </g>
+                <circle id="position-tracker" r="1px"/>
+            </svg>
+        </div>
+        <div class="control-panel">
+            <div class="control-element">
+                <h2>Bluetooth</h2>
+                    <div class="button-row">
+                        <button id="connectMazeButton" class="button connectButton">Connect Maze</button>
+                        <button id="connectRobotButton" class="button connectButton">Connect Robot</button>
+                    </div>
+                    <select id="selected_robot_dropdown" onchange="updateSelectedRobot()">
+                        <option value="D8:3A:DD:96:6A:22">Robot 1 (D8:3A:DD:96:6A:22)</option>
+                        <option value="D8:3A:DD:96:50:70">Robot 2 (D8:3A:DD:96:50:70)</option>
+                    </select>
+            </div>
+            <div class="control-element">
+                <h2>Maze Control</h2>
+                <div class="button-row">
+                    <button class="button blueButton" onclick="changeLine('blueLines')">Blue</button>
+                    <button class="button greenButton" onclick="changeLine('greenLines')">Green</button>
+                    <button class="button yellowButton" onclick="changeLine('yellowLines')">Yellow</button>
+                </div>
+                <div class="button-row">
+                    <button id="autoButton" class="button autoButton" onclick="toggleAuto()">Auto Send</button>
+                    <button class="button shuffleButton" onclick="shuffle()">Shuffle</button>
+                </div>
+                <button id="control-element-maze" class="button applyButton disabled" onclick="apply()">Apply</button>
+            </div>
+            <div id="control-element-robot" class="control-element disabled">
+                <h2>Robot Control</h2>
+                <div class="button-row">
+                    <button id="sendGraphButton" class="button sendGraphButton" onclick="sendGraph()">Send Graph & Start</button>
+                    <button id="sendStartButton" class="button sendStartButton" onclick="sendStartCommand()">Start</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/3.1.1/socket.io.js"></script>
+    <script src="sock-script.js"></script>
+</body>
+</html>
